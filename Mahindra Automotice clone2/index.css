@@ -1,0 +1,372 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Navbar */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 80px;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 60px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    z-index: 1000;
+}
+
+.logo img {
+    width: 130px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0%;
+    height: 2px;
+    background: #e60000;
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.nav-links a:hover {
+    color: #e60000;
+}
+
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-icons i {
+    font-size: 22px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.nav-icons i:hover {
+    color: #e60000;
+}
+
+.nav-icons img {
+    width: 80px;
+    height: auto;
+}
+
+/* Hero Section */
+/* Hero Section */
+.hero {
+    position: relative;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.6)),
+                url("./assets/IMG/Mahindra_XEV_9e_BE_6e_1731653776219_1731653776361.webp") no-repeat center center/cover;
+    height: 100vh;
+    margin-top: 80px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    overflow: hidden;
+    padding-left: 120px; /* pushes content to left */
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+/* Hero text on left */
+.hero-content {
+  color: white;
+  text-align: left;
+  position: absolute;
+  top: 25%;
+  left: 7%;
+  z-index: 2;
+  max-width: 500px;
+  animation: fadeInLeft 1.2s ease-out forwards;
+}
+
+.hero-content h1 {
+  font-size: 42px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  animation: slideUp 1.2s ease-out forwards;
+}
+
+.hero-content p {
+  font-size: 18px;
+  line-height: 1.4;
+  opacity: 0.9;
+  animation: fadeIn 1.8s ease-out forwards;
+  animation-delay: 0.5s;
+}
+
+/* Animation from left */
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Vehicle Section */
+.vehicle-section {
+    padding: 100px 80px;
+    background: #f5f5f5;
+}
+
+.vehicle-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
+
+.vehicle-card {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.vehicle-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+/* Gradient overlay at bottom */
+.vehicle-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent 70%);
+    transition: opacity 0.3s ease;
+    opacity: 1;
+}
+
+.vehicle-info {
+    position: absolute;
+    bottom: 25px;
+    left: 25px;
+    color: #fff;
+    z-index: 2;
+}
+
+.vehicle-info h3 {
+    font-size: 20px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.vehicle-info i {
+    font-size: 16px;
+}
+
+.underline {
+    width: 60px;
+    height: 2px;
+    background: white;
+    margin-top: 5px;
+    transition: width 0.4s ease;
+}
+
+.vehicle-card:hover .underline {
+    width: 100px;
+}
+
+.vehicle-card:hover img {
+    transform: scale(1.1);
+}
+
+.vehicle-card:hover {
+    transform: scale(1.03);
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+    .vehicle-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .vehicle-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/*category*/
+
+.Category{
+    height: 100vh;
+    width: 100%;
+    background-color: aliceblue;
+
+
+}
+.faqs{
+    height: 100vh;
+    width: 100%;
+    /* background-color: lightgrey; */
+    display: flex;
+    align-items:center;
+    justify-content: center;
+    flex-direction: column;
+    row-gap: 30px;
+}
+.faqs>.faq-item{
+    width: 90%;
+    height: fit-content;
+    background-color: aliceblue;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+.faqs button{
+    background-color: #ba0000;
+    border: none;
+    height: 60px;
+    width: 100%;
+    color: white;
+    font-size: 1.3rem;
+    letter-spacing: 1px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.faq-item section{
+    background-color: #ba000044;
+    height: 0px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    visibility: hidden;
+}
+.faq-item button:focus{
+    border-radius: 15px 15px 0 0;
+}
+.faq-item button:focus+section{
+    transition: height 0.5s ease-in;
+    visibility: visible;
+    height: 100px;
+    border-radius: 0 0 15px 15px;
+}
+.bi-plus{
+    position: relative;
+    left: 300px;
+    font-size: 2.5rem;
+}
+/* ---------------------- QUICK LINKS SECTION ---------------------- */
+.quick-links {
+  background-color: #f4f3ed;
+  text-align: center;
+  padding: 100px 60px;
+}
+
+.quick-links h1 {
+  font-size: 2.5rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: #111;
+  margin-bottom: 60px;
+}
+
+.ql-cards {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.ql-card {
+  position: relative;
+  width: 320px;
+  height: 260px;
+  border-radius: 15px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ql-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.9);
+  transition: filter 0.3s ease, transform 0.4s ease;
+}
+
+.ql-card:hover img {
+  filter: brightness(0.7);
+  transform: scale(1.05);
+}
+
+.ql-card a {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  color: white;
+  font-size: 1.2rem;
+  font-weight: 500;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: color 0.3s ease;
+}
+
+.ql-card a:hover {
+  color: #ffdf6c;
+}
+
+.ql-card i {
+  font-size: 1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .ql-cards {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .ql-card {
+    width: 90%;
+    height: 240px;
+  }
+}
